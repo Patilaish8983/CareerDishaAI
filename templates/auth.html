@@ -157,105 +157,107 @@
 
     <!-- FIREBASE CLIENT-SIDE SDK & AUTH LOGIC -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDFvSfjVahD4j73-Tec0r046piSDNUSjAc",
-            authDomain: "career-smartcounselling.firebaseapp.com",
-            projectId: "career-smartcounselling",
-            storageBucket: "career-smartcounselling.firebasestorage.app",
-            messagingSenderId: "1036367017854",
-            appId: "1:1036367017854:web:2983d4b6c6f46edb64e52f",
-            measurementId: "G-N7TV455JWM"
-        };
+    const firebaseConfig = {
+        apiKey: "AIzaSyDFvSfjVahD4j73-Tec0r046piSDNUSjAc",
+        authDomain: "career-smartcounselling.firebaseapp.com",
+        projectId: "career-smartcounselling",
+        storageBucket: "career-smartcounselling.firebasestorage.app",
+        messagingSenderId: "1036367017854",
+        appId: "1:1036367017854:web:2983d4b6c6f46edb64e52f",
+        measurementId: "G-N7TV455JWM"
+    };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-        // Read query parameters passed from landing page or Flask template
-        const urlParams = new URLSearchParams(window.location.search);
-        const role = urlParams.get('role') || "{{ role or 'user' }}";
-        const isAdmin = role === 'admin';
+    // Read query parameters passed from landing page or Flask template
+    const urlParams = new URLSearchParams(window.location.search);
+    const role = urlParams.get('role') || "{{ role or 'user' }}";
+    const isAdmin = role === 'admin';
 
-        // Admins cannot self-register; they are locked to login mode
-        let currentMode = isAdmin ? "login" : (urlParams.get('mode') === 'signup' ? 'signup' : 'login');
+    // Admins cannot self-register; they are locked to login mode
+    let currentMode = isAdmin ? "login" : (urlParams.get('mode') === 'signup' ? 'signup' : 'login');
 
-        const nameGroup = document.getElementById('nameFieldGroup');
-        const nameInput = document.getElementById('fullNameInput');
-        const termsGroup = document.getElementById('termsFieldGroup');
-        const termsCheckbox = document.getElementById('terms');
-        const heading = document.getElementById('portalHeading');
-        const desc = document.getElementById('portalDesc');
-        const submitBtn = document.getElementById('submitBtn');
-        const toggleLink = document.getElementById('toggleModeLink');
-        const togglePromptText = document.getElementById('togglePromptText');
-        const icon = document.getElementById('portalIcon');
-        const authForm = document.getElementById('authForm');
-        const badge = document.getElementById('badgeText');
-        const footerToggleBlock = document.getElementById('footerToggleBlock');
+    const nameGroup = document.getElementById('nameFieldGroup');
+    const nameInput = document.getElementById('fullNameInput');
+    const termsGroup = document.getElementById('termsFieldGroup');
+    const termsCheckbox = document.getElementById('terms');
+    const heading = document.getElementById('portalHeading');
+    const desc = document.getElementById('portalDesc');
+    const submitBtn = document.getElementById('submitBtn');
+    const toggleLink = document.getElementById('toggleModeLink');
+    const togglePromptText = document.getElementById('togglePromptText');
+    const icon = document.getElementById('portalIcon');
+    const authForm = document.getElementById('authForm');
+    const badge = document.getElementById('badgeText');
+    const footerToggleBlock = document.getElementById('footerToggleBlock');
 
-        function updateUI() {
-            if (isAdmin) {
-                // Admin mode UI
-                badge.innerText = "Admin Portal Gateway";
-                icon.innerText = "🛡️";
-                heading.innerText = "Admin Console Access";
-                desc.innerText = "Sign in with your authorized administrator credentials.";
-                submitBtn.innerText = "Verify & Access Console";
-                nameGroup.classList.add('hidden-field');
-                nameInput.removeAttribute('required');
-                termsGroup.classList.add('hidden-field');
-                termsCheckbox.removeAttribute('required');
-                footerToggleBlock.style.display = "none"; // Hide sign-up toggle for admins
-                return;
-            }
-
-            // User mode UI
-            if (currentMode === 'login') {
-                nameGroup.classList.add('hidden-field');
-                nameInput.removeAttribute('required');
-                termsGroup.classList.add('hidden-field');
-                termsCheckbox.removeAttribute('required');
-
-                icon.innerText = "🔑";
-                heading.innerText = "Welcome Back";
-                desc.innerText = "Enter credentials to access your counseling and tests.";
-                submitBtn.innerText = "Sign In & Access Portal";
-                togglePromptText.innerText = "New to Career Disha AI?";
-                toggleLink.innerText = "Create Account";
-            } else {
-                nameGroup.classList.remove('hidden-field');
-                nameInput.setAttribute('required', 'true');
-                termsGroup.classList.remove('hidden-field');
-                termsCheckbox.setAttribute('required', 'true');
-
-                icon.innerText = "👤";
-                heading.innerText = "Create Your Account";
-                desc.innerText = "Join Career Disha AI to permanently save your progress.";
-                submitBtn.innerText = "Register & Begin Assessment";
-                togglePromptText.innerText = "Already possess an account?";
-                toggleLink.innerText = "Sign In";
-            }
+    function updateUI() {
+        if (isAdmin) {
+            badge.innerText = "Admin Portal Gateway";
+            icon.innerText = "🛡️";
+            heading.innerText = "Admin Console Access";
+            desc.innerText = "Sign in with your authorized administrator credentials.";
+            submitBtn.innerText = "Verify & Access Console";
+            if (nameGroup) nameGroup.classList.add('hidden-field');
+            if (nameInput) nameInput.removeAttribute('required');
+            if (termsGroup) termsGroup.classList.add('hidden-field');
+            if (termsCheckbox) termsCheckbox.removeAttribute('required');
+            if (footerToggleBlock) footerToggleBlock.style.display = "none";
+            return;
         }
 
+        if (currentMode === 'login') {
+            if (nameGroup) nameGroup.classList.add('hidden-field');
+            if (nameInput) nameInput.removeAttribute('required');
+            if (termsGroup) termsGroup.classList.add('hidden-field');
+            if (termsCheckbox) termsCheckbox.removeAttribute('required');
+
+            icon.innerText = "🔑";
+            heading.innerText = "Welcome Back";
+            desc.innerText = "Enter credentials to access your counseling and tests.";
+            submitBtn.innerText = "Sign In & Access Portal";
+            if (togglePromptText) togglePromptText.innerText = "New to Career Disha AI?";
+            if (toggleLink) toggleLink.innerText = "Create Account";
+        } else {
+            if (nameGroup) nameGroup.classList.remove('hidden-field');
+            if (nameInput) nameInput.setAttribute('required', 'true');
+            if (termsGroup) termsGroup.classList.remove('hidden-field');
+            if (termsCheckbox) termsCheckbox.setAttribute('required', 'true');
+
+            icon.innerText = "👤";
+            heading.innerText = "Create Your Account";
+            desc.innerText = "Join Career Disha AI to permanently save your progress.";
+            submitBtn.innerText = "Register & Begin Assessment";
+            if (togglePromptText) togglePromptText.innerText = "Already possess an account?";
+            if (toggleLink) toggleLink.innerText = "Sign In";
+        }
+    }
+
+    if (toggleLink) {
         toggleLink.addEventListener('click', (e) => {
             e.preventDefault();
             currentMode = currentMode === 'signup' ? 'login' : 'signup';
             updateUI();
         });
+    }
 
-        updateUI();
+    updateUI();
 
+    if (authForm) {
         authForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             submitBtn.disabled = true;
 
             const email = document.getElementById('emailInput').value.trim();
             const password = document.getElementById('passwordInput').value;
-            const fullName = document.getElementById('fullNameInput').value.trim() || "Student";
+            const fullNameElement = document.getElementById('fullNameInput');
+            const fullName = fullNameElement ? fullNameElement.value.trim() : "Student";
 
             try {
                 let user;
@@ -282,12 +284,13 @@
                 // 1. Get Firebase ID token
                 const idToken = await user.getIdToken();
 
-                // 2. Send both idToken AND requested role to /api/login
+                // 2. Send idToken, fullName, AND role to /api/login
                 const response = await fetch('/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ 
                         idToken: idToken,
+                        fullName: fullName, 
                         role: isAdmin ? 'admin' : 'user'
                     })
                 });
@@ -295,7 +298,6 @@
                 const result = await response.json();
 
                 if (response.ok && result.status === "success") {
-                    // Navigate to the dynamic redirect path sent by app.py (/admin/dashboard or /user/profile)
                     window.location.href = result.redirect;
                 } else {
                     throw new Error(result.message || "Authentication failed.");
@@ -305,9 +307,11 @@
                 console.error("Auth Exception:", err);
                 alert(err.message || "Authentication error occurred.");
                 submitBtn.disabled = false;
+                submitBtn.innerText = "Submit";
                 updateUI();
             }
         });
-    </script>
+    }
+</script>
 </body>
 </html>

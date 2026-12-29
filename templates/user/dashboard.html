@@ -51,16 +51,25 @@
         </div>
         <div class="nav-links">
             <a href="/user/dashboard" class="active">Dashboard</a>
-            <a href="/user/profile">Profile & Marks</a>
             <a href="/user/test">Psychometric Test</a>
             <a href="/user/results">Results</a>
             <a href="/user/careers">Careers & Roadmap</a>
             <a href="/user/chatbot">AI Counselor</a>
         </div>
         <div class="nav-actions">
-            <span style="font-size: 0.85rem; color: #a1a1aa;">
-                Welcome, <strong id="nav-user-first-name" style="color: #ffffff;">Loading...</strong>
-            </span>
+            <a href="/user/profile" 
+               title="View & Edit Profile & Marks"
+               style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: #a1a1aa; text-decoration: none; cursor: pointer;"
+               onmouseover="this.style.color='#facc15'" 
+               onmouseout="this.style.color='#a1a1aa'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" 
+                     fill="none" stroke="currentColor" stroke-width="2" 
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Welcome, <strong id="nav-user-first-name" style="color: #ffffff;">Loading...</strong></span>
+            </a>
             <a href="/" class="nav-links" style="font-size: 0.85rem; color: #a1a1aa; text-decoration: none;">Home</a>
             <button id="logoutBtn" class="logout-btn">Logout</button>
         </div>

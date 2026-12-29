@@ -19,6 +19,8 @@ function renderUserNavbar(activeTab) {
     const navContainer = document.getElementById('user-nav');
     if (!navContainer) return;
 
+    const isProfileActive = activeTab === 'profile';
+
     navContainer.innerHTML = `
         <div style="display: flex; align-items: center; gap: 0.75rem;">
             <div class="logo-box bg-yellow">CD</div>
@@ -27,7 +29,6 @@ function renderUserNavbar(activeTab) {
 
         <div class="nav-links">
             <a href="/user/dashboard" class="${activeTab === 'dashboard' ? 'active' : ''}">Dashboard</a>
-            <a href="/user/profile" class="${activeTab === 'profile' ? 'active' : ''}">Profile & Marks</a>
             <a href="/user/test" class="${activeTab === 'test' ? 'active' : ''}">Psychometric Test</a>
             <a href="/user/results" class="${activeTab === 'results' ? 'active' : ''}">Results</a>
             <a href="/user/careers" class="${activeTab === 'careers' ? 'active' : ''}">Careers & Roadmap</a>
@@ -35,9 +36,19 @@ function renderUserNavbar(activeTab) {
         </div>
 
         <div class="nav-actions">
-            <span style="font-size: 0.85rem; color: #a1a1aa;">
-                Welcome, <strong id="nav-user-first-name" style="color: #ffffff;">Student</strong>
-            </span>
+            <a href="/user/profile" 
+               title="View & Edit Profile & Marks"
+               style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: ${isProfileActive ? '#facc15' : '#a1a1aa'}; text-decoration: none; cursor: pointer;"
+               onmouseover="this.style.color='#facc15'" 
+               onmouseout="this.style.color='${isProfileActive ? '#facc15' : '#a1a1aa'}'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" 
+                     fill="none" stroke="currentColor" stroke-width="2" 
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Welcome, <strong id="nav-user-first-name" style="color: #ffffff;">Student</strong></span>
+            </a>
             <a href="/" class="nav-links" style="font-size: 0.85rem; color: #a1a1aa; text-decoration: none;">Home</a>
             <button id="logoutBtn" class="logout-btn">Logout</button>
         </div>
